@@ -65,11 +65,22 @@ class CatalogActivity : Activity() {
         scroll.addView(store)
         val root = FrameLayout(this).apply { addView(scroll) }
         if (savedInstanceState == null) {
-            splash = PocketSplash(this) {
-                splash?.postDelayed(dismissSplash, 1000)
-            }.also { root.addView(it) }
+            splash = PocketSplash(this) { scheduleSplashDismissal() }.also { root.addView(it) }
+            if (Build.VERSION.SDK_INT >= 31) {
+                splashScreen.setOnExitAnimationListener { systemSplash ->
+                    systemSplash.remove()
+                    scheduleSplashDismissal()
+                }
+            }
         }
         setContentView(root)
+    }
+
+    private fun scheduleSplashDismissal() {
+        splash?.apply {
+            removeCallbacks(dismissSplash)
+            postDelayed(dismissSplash, 1100)
+        }
     }
 
     override fun onDestroy() {

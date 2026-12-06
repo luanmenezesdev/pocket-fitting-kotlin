@@ -18,7 +18,7 @@ class FittingActivity : Activity() {
     private lateinit var frame: FrameLayout
     private lateinit var controls: LinearLayout
     private lateinit var status: TextView
-    private lateinit var brand: TextView
+    private lateinit var brand: PocketSplash
     private lateinit var retry: Button
     private lateinit var checkout: Button
     private var ready = false
@@ -31,20 +31,8 @@ class FittingActivity : Activity() {
         super.onCreate(savedInstanceState)
         bag = catalog.firstOrNull { it.id == intent.getIntExtra(BAG_ID, -1) } ?: run { finish(); return }
         frame = FrameLayout(this).apply { fitsSystemWindows = true; setBackgroundColor(0xff231d21.toInt()) }
-        brand = TextView(this).apply {
-            text = "Pocket Fitting"
-            gravity = Gravity.CENTER
-            textSize = 26f
-            typeface = android.graphics.Typeface.SERIF
-            setTextColor(0xff64283f.toInt())
-            setBackgroundColor(getColor(R.color.pocket_blush))
-            val icon = getDrawable(R.drawable.pocket_symbol)!!
-            val size = (94 * resources.displayMetrics.density).toInt()
-            icon.setBounds(0, 0, size, size)
-            setCompoundDrawables(null, icon, null, null)
-            setPadding(size / 3, 0, size / 3, size / 4)
-        }
-        frame.addView(brand, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
+        brand = PocketSplash(this)
+        frame.addView(brand, FrameLayout.LayoutParams(-1, -1))
         controls = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         status = TextView(this).apply {
             setBackgroundColor(0xd9352830.toInt())

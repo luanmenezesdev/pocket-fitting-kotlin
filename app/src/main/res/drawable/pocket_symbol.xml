@@ -1,11 +1,11 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Rounded camera corners frame a plum handbag. -->
+    <!-- Rounded camera corners frame a pink handbag. -->
     <path android:pathData="M27,40 L27,31 Q27,27 31,27 L40,27 M68,27 L77,27 Q81,27 81,31 L81,40 M81,68 L81,77 Q81,81 77,81 L68,81 M40,81 L31,81 Q27,81 27,77 L27,68"
-        android:strokeColor="#AB657B" android:strokeWidth="2.5" android:strokeLineCap="round"/>
+        android:strokeColor="#A83268" android:strokeWidth="2.5" android:strokeLineCap="round"/>
     <path android:pathData="M44,48 L44,42 C44,28 64,28 64,42 L64,48"
-        android:strokeColor="#64283F" android:strokeWidth="4" android:strokeLineCap="round"/>
-    <path android:fillColor="#77364F" android:pathData="M37,45 Q37,43 40,43 L68,43 Q71,43 71,46 L75,68 Q75,73 70,73 L38,73 Q33,73 33,68 Z"/>
-    <path android:fillColor="#A4506B" android:pathData="M39,44 L69,44 L70,51 Q69,55 66,56 L56,61 Q54,62 52,61 L41,56 Q37,54 37,51 Z"/>
-    <path android:fillColor="#FFE0AE" android:pathData="M54,54 l3,3 -3,4 -3,-4 Z"/>
+        android:strokeColor="#642744" android:strokeWidth="4" android:strokeLineCap="round"/>
+    <path android:fillColor="#C34E7C" android:pathData="M37,45 Q37,43 40,43 L68,43 Q71,43 71,46 L75,68 Q75,73 70,73 L38,73 Q33,73 33,68 Z"/>
+    <path android:fillColor="#E779A2" android:pathData="M39,44 L69,44 L70,51 Q69,55 66,56 L56,61 Q54,62 52,61 L41,56 Q37,54 37,51 Z"/>
+    <path android:fillColor="#FFF2FA" android:pathData="M54,54 l3,3 -3,4 -3,-4 Z"/>
 </vector>

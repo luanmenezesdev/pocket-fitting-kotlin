@@ -1,4 +1,4 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/pocket_blush"/>
+    <item android:drawable="@color/pocket_light"/>
     <item android:gravity="center" android:width="120dp" android:height="120dp" android:drawable="@drawable/pocket_symbol"/>
 </layer-list>

@@ -6,6 +6,7 @@ import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
 import android.view.WindowInsets
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -13,6 +14,12 @@ import android.widget.TextView
 import kotlin.math.roundToInt
 
 class CatalogActivity : Activity() {
+    private var splash: PocketSplash? = null
+    private val dismissSplash = Runnable {
+        splash?.let { (it.parent as? FrameLayout)?.removeView(it) }
+        splash = null
+    }
+
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,7 +57,19 @@ class CatalogActivity : Activity() {
             if (pair.size == 1) row.addView(android.widget.Space(this), LinearLayout.LayoutParams(0, 1, 1f))
         }
         scroll.addView(store)
-        setContentView(scroll)
+        val root = FrameLayout(this).apply { addView(scroll) }
+        if (savedInstanceState == null) {
+            splash = PocketSplash(this).also {
+                root.addView(it)
+                it.postDelayed(dismissSplash, 900)
+            }
+        }
+        setContentView(root)
+    }
+
+    override fun onDestroy() {
+        splash?.removeCallbacks(dismissSplash)
+        super.onDestroy()
     }
 
     private fun productCard(bag: Bag) = LinearLayout(this).apply {

@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <application android:label="Pocket Fitting" android:icon="@mipmap/ic_launcher" android:theme="@style/PocketTheme">
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/PocketTheme">
         <activity android:name=".CheckoutActivity" android:exported="false" />
         <activity android:name=".FittingActivity" android:exported="false" />
         <activity android:name=".CatalogActivity" android:theme="@style/PocketLaunch" android:exported="true">

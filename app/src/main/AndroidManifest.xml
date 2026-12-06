@@ -2,6 +2,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application android:label="Pocket Fitting" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".CheckoutActivity" android:exported="false" />
         <activity android:name=".FittingActivity" android:exported="false" />
         <activity android:name=".CatalogActivity" android:exported="true">
             <intent-filter>

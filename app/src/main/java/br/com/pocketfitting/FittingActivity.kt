@@ -19,6 +19,9 @@ class FittingActivity : Activity() {
     private lateinit var controls: LinearLayout
     private lateinit var status: TextView
     private lateinit var retry: Button
+    private lateinit var checkout: Button
+    private var ready = false
+    private val showCheckout = Runnable { checkout.visibility = View.VISIBLE }
     private var scene: WebView? = null
     private var permissionRequested = false
     private val timeout = Runnable { failed("O provador demorou para abrir.") }
@@ -41,6 +44,15 @@ class FittingActivity : Activity() {
         retry = Button(this).apply { text = "Tentar novamente"; setOnClickListener { openCamera() } }
         controls.addView(retry)
         frame.addView(controls, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
+        checkout = Button(this).apply {
+            text = "Gostou? Compre agora"
+            visibility = View.GONE
+            setOnClickListener {
+                startActivity(android.content.Intent(context, CheckoutActivity::class.java).putExtra(BAG_ID, bag.id))
+                finish()
+            }
+        }
+        frame.addView(checkout, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
         setContentView(frame)
     }
 
@@ -110,6 +122,10 @@ class FittingActivity : Activity() {
         web.addJavascriptInterface(object {
             @JavascriptInterface fun state(value: String) = runOnUiThread {
                 if (scene !== web) return@runOnUiThread
+                if (!ready && value in listOf("ready", "found", "lost")) {
+                    ready = true
+                    frame.postDelayed(showCheckout, 20000)
+                }
                 when (value) {
                     "ready", "lost" -> {
                         frame.removeCallbacks(timeout)
@@ -139,6 +155,9 @@ class FittingActivity : Activity() {
     }
 
     private fun closeScene() {
+        ready = false
+        frame.removeCallbacks(showCheckout)
+        checkout.visibility = View.GONE
         frame.removeCallbacks(timeout)
         scene?.let {
             scene = null

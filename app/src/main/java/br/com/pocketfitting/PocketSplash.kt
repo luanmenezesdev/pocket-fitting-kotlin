@@ -19,6 +19,7 @@ internal class PocketSplash(
         val logo = LinearLayout(context).apply {
             gravity = Gravity.CENTER
             orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), 0, dp(16), 0)
         }
         logo.addView(ImageView(context).apply {
             setImageResource(R.drawable.pocket_symbol)
@@ -33,10 +34,10 @@ internal class PocketSplash(
                 typeface = lettering
                 gravity = Gravity.CENTER
                 setTextColor(context.getColor(R.color.pocket_ink))
-                includeFontPadding = false
+                maxLines = 1
             })
         }
-        addView(logo, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+        addView(logo, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
     }
 
     override fun dispatchDraw(canvas: Canvas) {

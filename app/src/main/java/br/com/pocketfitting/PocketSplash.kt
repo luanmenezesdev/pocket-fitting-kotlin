@@ -1,6 +1,7 @@
 package br.com.pocketfitting
 
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Typeface
 import android.view.Gravity
 import android.widget.FrameLayout
@@ -8,7 +9,10 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 
-internal class PocketSplash(context: Context) : FrameLayout(context) {
+internal class PocketSplash(
+    context: Context,
+    private var onFirstDraw: (() -> Unit)? = null
+) : FrameLayout(context) {
     init {
         setBackgroundResource(R.drawable.splash_background)
         isClickable = true
@@ -33,6 +37,13 @@ internal class PocketSplash(context: Context) : FrameLayout(context) {
             })
         }
         addView(logo, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+    }
+
+    override fun dispatchDraw(canvas: Canvas) {
+        super.dispatchDraw(canvas)
+        val callback = onFirstDraw
+        onFirstDraw = null
+        callback?.invoke()
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density + 0.5f).toInt()

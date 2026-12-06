@@ -65,10 +65,9 @@ class CatalogActivity : Activity() {
         scroll.addView(store)
         val root = FrameLayout(this).apply { addView(scroll) }
         if (savedInstanceState == null) {
-            splash = PocketSplash(this).also {
-                root.addView(it)
-                it.postDelayed(dismissSplash, 900)
-            }
+            splash = PocketSplash(this) {
+                splash?.postDelayed(dismissSplash, 1000)
+            }.also { root.addView(it) }
         }
         setContentView(root)
     }
@@ -102,6 +101,7 @@ class CatalogActivity : Activity() {
         addView(Space(context), LinearLayout.LayoutParams(1, 0, 1f))
         addView(TextView(context).apply {
             text = bag.price
+            gravity = Gravity.CENTER
             textSize = 15f
             setTextColor(getColor(R.color.pocket_muted))
         })

@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Pocket Fitting</string>
+    <string name="catalog_title">Lojinha de bolsas</string>
+    <string name="try_bag">Experimentar %1$s</string>
+    <string name="back">← Voltar</string>
+    <string name="shop_now">Gostou? Compre agora</string>
+    <string name="checkout_title">Checkout</string>
+    <string name="buy_now">Comprar agora</string>
+    <string name="purchase_success">Compra realizada com sucesso.</string>
+    <string name="purchase_redirect">Redirecionando para o início...</string>
+    <string name="ar_retry">Ocorreu um erro. Clique aqui para tentar novamente.</string>
+    <string name="camera_prompt">Permita o acesso à câmera para abrir o provador.</string>
+    <string name="camera_denied">Permita o uso da câmera para experimentar a bolsa. Se necessário, habilite a câmera nos ajustes do app.</string>
+    <string name="ar_loading">Preparando %1$s…</string>
+    <string name="ar_find_marker">Aponte a câmera para o marcador Hiro.</string>
+    <string name="ar_gestures">Arraste para girar. Use dois dedos para ajustar o tamanho.</string>
 </resources>

@@ -2,4 +2,8 @@
     <color name="pocket_pink">#E89CAE</color>
     <color name="pocket_light">#F5D3E5</color>
     <color name="pocket_ink">#642744</color>
+    <color name="pocket_background">#FFF6FB</color>
+    <color name="pocket_border">#F1C8DE</color>
+    <color name="pocket_berry">#903858</color>
+    <color name="pocket_muted">#765469</color>
 </resources>

@@ -25,41 +25,45 @@ class FittingActivity : Activity() {
     private val showCheckout = Runnable { checkout.visibility = View.VISIBLE }
     private var scene: WebView? = null
     private var permissionRequested = false
-    private val timeout = Runnable { failed("O provador demorou para abrir.") }
+    private val timeout = Runnable { failed() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         bag = catalog.firstOrNull { it.id == intent.getIntExtra(BAG_ID, -1) } ?: run { finish(); return }
-        frame = FrameLayout(this).apply { fitsSystemWindows = true; setBackgroundColor(0xff231d21.toInt()) }
+        frame = FrameLayout(this).apply { fitsSystemWindows = true; setBackgroundColor(getColor(R.color.pocket_background)) }
         brand = PocketSplash(this)
         frame.addView(brand, FrameLayout.LayoutParams(-1, -1))
         controls = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         status = TextView(this).apply {
-            setBackgroundColor(0xd9352830.toInt())
-            setTextColor(-1)
-            textSize = 16f
-            setPadding(20, 14, 20, 14)
+            setBackgroundResource(R.drawable.pocket_note)
+            setTextColor(getColor(R.color.pocket_ink))
+            textSize = 15f
+            setPadding(dp(14), dp(10), dp(14), dp(10))
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
-        controls.addView(Button(this).apply { text = "Voltar"; setOnClickListener { finish() } },
+        controls.addView(Button(this).apply { setText(R.string.back); setOnClickListener { finish() } },
             LinearLayout.LayoutParams(-2, -2))
-        controls.addView(status)
+        controls.addView(status, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         retry = Button(this).apply {
-            text = "Tentar novamente"
+            setText(R.string.ar_retry)
             visibility = View.GONE
             setOnClickListener { openCamera() }
         }
-        controls.addView(retry)
-        frame.addView(controls, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
+        controls.addView(retry, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        frame.addView(controls, FrameLayout.LayoutParams(-1, -2, Gravity.TOP).apply {
+            setMargins(dp(12), dp(10), dp(12), 0)
+        })
         checkout = Button(this).apply {
-            text = "Gostou? Compre agora"
+            setText(R.string.shop_now)
             visibility = View.GONE
             setOnClickListener {
                 startActivity(android.content.Intent(context, CheckoutActivity::class.java).putExtra(BAG_ID, bag.id))
                 finish()
             }
         }
-        frame.addView(checkout, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
+        frame.addView(checkout, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply {
+            setMargins(dp(24), 0, dp(24), dp(16))
+        })
         setContentView(frame)
     }
 
@@ -72,7 +76,8 @@ class FittingActivity : Activity() {
         if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
             loadScene()
         } else {
-            status.text = "Permita o acesso à câmera para abrir o provador."
+            status.visibility = View.VISIBLE
+            status.setText(R.string.camera_prompt)
             retry.visibility = View.GONE
             permissionRequested = true
             requestPermissions(arrayOf(Manifest.permission.CAMERA), 1)
@@ -84,14 +89,15 @@ class FittingActivity : Activity() {
         if (requestCode != 1) return
         permissionRequested = false
         if (results.firstOrNull() == PackageManager.PERMISSION_GRANTED) loadScene()
-        else failed("Permita o uso da câmera para experimentar a bolsa. Se necessário, habilite a câmera nos ajustes do app.")
+        else failed(R.string.camera_denied)
     }
 
     private fun loadScene() {
         closeScene()
         retry.visibility = View.GONE
         brand.visibility = View.VISIBLE
-        status.text = "Preparando " + bag.name + "…"
+        status.visibility = View.VISIBLE
+        status.text = getString(R.string.ar_loading, bag.name)
         val web = WebView(this)
         scene = web
         web.settings.apply {
@@ -140,13 +146,13 @@ class FittingActivity : Activity() {
                 when (value) {
                     "ready", "lost" -> {
                         frame.removeCallbacks(timeout)
-                        status.text = "Aponte a câmera para o marcador Hiro."
+                        status.setText(R.string.ar_find_marker)
                     }
                     "found" -> {
                         frame.removeCallbacks(timeout)
-                        status.text = "Arraste para girar. Use dois dedos para ajustar o tamanho."
+                        status.setText(R.string.ar_gestures)
                     }
-                    "error" -> failed("Não foi possível abrir a câmera ou carregar a bolsa.")
+                    "error" -> failed()
                 }
             }
         }, "Fitting")
@@ -159,10 +165,13 @@ class FittingActivity : Activity() {
         web.loadUrl(page.toString())
     }
 
-    private fun failed(message: String) {
+    private fun dp(value: Int) = (value * resources.displayMetrics.density + 0.5f).toInt()
+
+    private fun failed(message: Int? = null) {
         closeScene()
         brand.visibility = View.GONE
-        status.text = message
+        status.visibility = if (message == null) View.GONE else View.VISIBLE
+        message?.let { status.setText(it) }
         retry.visibility = View.VISIBLE
     }
 

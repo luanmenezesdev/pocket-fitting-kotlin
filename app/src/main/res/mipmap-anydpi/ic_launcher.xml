@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><corners android:radius="20dp"/><solid android:color="@color/pocket_blush"/></shape></item>
+    <item android:drawable="@drawable/pocket_symbol"/>
+</layer-list>

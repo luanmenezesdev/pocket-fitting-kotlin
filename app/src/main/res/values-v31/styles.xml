@@ -1,0 +1,7 @@
+<resources>
+    <style name="PocketLaunch" parent="PocketTheme">
+        <item name="android:windowSplashScreenBackground">@color/pocket_blush</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/pocket_symbol</item>
+        <item name="android:windowBackground">@color/pocket_blush</item>
+    </style>
+</resources>

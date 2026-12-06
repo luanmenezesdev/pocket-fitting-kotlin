@@ -53,7 +53,7 @@ class CheckoutActivity : Activity() {
             text = "Compra realizada com sucesso."
             textSize = 23f
             gravity = Gravity.CENTER
-            announceForAccessibility(text)
+            accessibilityLiveRegion = android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE
         })
         content.addView(TextView(this).apply { text = "Redirecionando para o início…"; gravity = Gravity.CENTER })
         content.postDelayed(backToCatalog, 3000)

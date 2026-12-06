@@ -16,10 +16,11 @@ class CatalogActivity : Activity() {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.PocketTheme)
         super.onCreate(savedInstanceState)
         val scroll = ScrollView(this).apply {
             id = android.R.id.list
-            setBackgroundColor(Color.WHITE)
+            setBackgroundColor(0xfffffaf8.toInt())
             if (android.os.Build.VERSION.SDK_INT >= 30) {
                 setOnApplyWindowInsetsListener { view, insets ->
                     val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
@@ -34,7 +35,8 @@ class CatalogActivity : Activity() {
         }
         store.addView(TextView(this).apply {
             text = "Lojinha de bolsas"
-            textSize = 28f
+            setPadding(0, dp(8), 0, dp(10))
+            textSize = 30f
             gravity = Gravity.CENTER
             setTextColor(Color.rgb(142, 64, 89))
             setTypeface(Typeface.SERIF, Typeface.BOLD)
@@ -53,7 +55,7 @@ class CatalogActivity : Activity() {
 
     private fun productCard(bag: Bag) = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(6), dp(18), dp(6), dp(4))
+        setPadding(dp(6), dp(12), dp(6), dp(8))
         addView(ImageView(context).apply {
             setImageResource(bag.photo)
             scaleType = ImageView.ScaleType.FIT_CENTER

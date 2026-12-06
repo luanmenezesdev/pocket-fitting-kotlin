@@ -18,6 +18,7 @@ class FittingActivity : Activity() {
     private lateinit var frame: FrameLayout
     private lateinit var controls: LinearLayout
     private lateinit var status: TextView
+    private lateinit var brand: TextView
     private lateinit var retry: Button
     private lateinit var checkout: Button
     private var ready = false
@@ -30,6 +31,20 @@ class FittingActivity : Activity() {
         super.onCreate(savedInstanceState)
         bag = catalog.firstOrNull { it.id == intent.getIntExtra(BAG_ID, -1) } ?: run { finish(); return }
         frame = FrameLayout(this).apply { fitsSystemWindows = true; setBackgroundColor(0xff231d21.toInt()) }
+        brand = TextView(this).apply {
+            text = "Pocket Fitting"
+            gravity = Gravity.CENTER
+            textSize = 26f
+            typeface = android.graphics.Typeface.SERIF
+            setTextColor(0xff64283f.toInt())
+            setBackgroundColor(getColor(R.color.pocket_blush))
+            val icon = getDrawable(R.drawable.pocket_symbol)!!
+            val size = (94 * resources.displayMetrics.density).toInt()
+            icon.setBounds(0, 0, size, size)
+            setCompoundDrawables(null, icon, null, null)
+            setPadding(size / 3, 0, size / 3, size / 4)
+        }
+        frame.addView(brand, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
         controls = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         status = TextView(this).apply {
             setBackgroundColor(0xd9352830.toInt())
@@ -41,7 +56,11 @@ class FittingActivity : Activity() {
         controls.addView(Button(this).apply { text = "Voltar"; setOnClickListener { finish() } },
             LinearLayout.LayoutParams(-2, -2))
         controls.addView(status)
-        retry = Button(this).apply { text = "Tentar novamente"; setOnClickListener { openCamera() } }
+        retry = Button(this).apply {
+            text = "Tentar novamente"
+            visibility = View.GONE
+            setOnClickListener { openCamera() }
+        }
         controls.addView(retry)
         frame.addView(controls, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
         checkout = Button(this).apply {
@@ -65,6 +84,8 @@ class FittingActivity : Activity() {
         if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
             loadScene()
         } else {
+            status.text = "Permita o acesso à câmera para abrir o provador."
+            retry.visibility = View.GONE
             permissionRequested = true
             requestPermissions(arrayOf(Manifest.permission.CAMERA), 1)
         }
@@ -81,6 +102,7 @@ class FittingActivity : Activity() {
     private fun loadScene() {
         closeScene()
         retry.visibility = View.GONE
+        brand.visibility = View.VISIBLE
         status.text = "Preparando " + bag.name + "…"
         val web = WebView(this)
         scene = web
@@ -123,6 +145,7 @@ class FittingActivity : Activity() {
             @JavascriptInterface fun state(value: String) = runOnUiThread {
                 if (scene !== web) return@runOnUiThread
                 if (!ready && value in listOf("ready", "found", "lost")) {
+                    brand.visibility = View.GONE
                     ready = true
                     frame.postDelayed(showCheckout, 20000)
                 }
@@ -150,6 +173,7 @@ class FittingActivity : Activity() {
 
     private fun failed(message: String) {
         closeScene()
+        brand.visibility = View.GONE
         status.text = message
         retry.visibility = View.VISIBLE
     }

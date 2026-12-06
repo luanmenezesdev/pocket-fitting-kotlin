@@ -19,7 +19,7 @@ class CheckoutActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad, pad, pad)
         }
-        val scroll = ScrollView(this).apply { fitsSystemWindows = true; addView(content) }
+        val scroll = ScrollView(this).apply { fitsSystemWindows = true; isFillViewport = true; addView(content) }
         setContentView(scroll)
         if (savedInstanceState?.getBoolean("confirmed") == true) {
             confirm()
@@ -43,8 +43,9 @@ class CheckoutActivity : Activity() {
     private fun confirm() {
         confirmed = true
         content.removeAllViews()
-        content.gravity = Gravity.CENTER_HORIZONTAL
+        content.gravity = Gravity.CENTER
         content.addView(TextView(this).apply {
+            gravity = Gravity.CENTER
             text = "✓"
             textSize = 48f
             setTextColor(0xff825066.toInt())

@@ -10,22 +10,9 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import java.text.NumberFormat
-import java.util.Locale
 import kotlin.math.roundToInt
 
-private data class Bag(val name: String, val cents: Int, val photo: Int)
-
-private val catalog = listOf(
-    Bag("Bolsa Vermelho Sangue", 14975, R.drawable.purse_5),
-    Bag("Bolsa Rosé com Corrente", 18725, R.drawable.purse_6),
-    Bag("Mochila Caramelo", 15500, R.drawable.purse_7),
-    Bag("Bolsa Preta com Detalhes Prateados", 12000, R.drawable.purse_8),
-    Bag("Bolsa Retrô", 16850, R.drawable.purse_9)
-)
-
 class CatalogActivity : Activity() {
-    private val currency = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR"))
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,8 +65,16 @@ class CatalogActivity : Activity() {
             setTextColor(Color.rgb(49, 37, 43))
         })
         addView(TextView(context).apply {
-            text = currency.format(bag.cents / 100.0)
+            text = bag.price
             textSize = 15f
+        })
+        addView(android.widget.Button(context).apply {
+            text = "Pocket Fitting"
+            isAllCaps = false
+            contentDescription = "Experimentar " + bag.name
+            setOnClickListener {
+                startActivity(android.content.Intent(context, FittingActivity::class.java).putExtra(BAG_ID, bag.id))
+            }
         })
     }
 }
